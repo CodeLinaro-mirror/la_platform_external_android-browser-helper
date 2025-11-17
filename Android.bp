@@ -61,28 +61,4 @@ android_library {
     ],
 }
 
-android_library {
-    name: "android-webapp-locationdelegation",
-    srcs: [
-        "locationdelegation/src/main/java/**/*.java",
-        "BuildConfig.java",
-    ],
-    sdk_version: "36",
-    min_sdk_version: "23",
-
-    libs: [
-        "prebuilt-google-play-services-location-1p",
-        "android-browser-helper",
-        "androidx.annotation_annotation",
-    ],
-
-    manifest: "locationdelegation/src/main/AndroidManifest.xml",
-
-    apex_available: [
-        "//apex_available:platform",
-        "com.android.webapp",
-    ],
-    visibility: [
-        "//packages/modules/WebApp:__subpackages__",
-    ],
-}
+// TODO(b/461378416)
