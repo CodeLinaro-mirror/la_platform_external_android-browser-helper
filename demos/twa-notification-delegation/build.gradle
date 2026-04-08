@@ -1,11 +1,13 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
     namespace 'com.google.androidbrowserhelper.demos.twa_notification_delegation'
 
     defaultConfig {
         applicationId "com.google.androidbrowserhelper.demos.twa_notification_delegation"
-        minSdkVersion 21
+        minSdkVersion 23
         compileSdk 36
         targetSdkVersion 31
         versionCode 1

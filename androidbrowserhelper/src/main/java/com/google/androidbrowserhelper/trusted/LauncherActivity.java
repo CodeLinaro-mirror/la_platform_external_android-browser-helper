@@ -22,6 +22,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.WindowManager;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -36,6 +37,7 @@ import androidx.browser.trusted.TrustedWebActivityService;
 import androidx.browser.trusted.sharing.ShareData;
 import androidx.browser.trusted.sharing.ShareTarget;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
 
 import com.google.androidbrowserhelper.trusted.splashscreens.PwaWrapperSplashScreenStrategy;
 
@@ -132,6 +134,9 @@ public class LauncherActivity extends Activity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        WindowCompat.enableEdgeToEdge(getWindow());
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+
         mStartupUptimeMillis = SystemClock.uptimeMillis();
         sLauncherActivitiesAlive++;
         boolean twaAlreadyRunning = sLauncherActivitiesAlive > 1;
@@ -223,10 +228,11 @@ public class LauncherActivity extends Activity {
                         .setColorSchemeParams(
                                 CustomTabsIntent.COLOR_SCHEME_DARK, darkModeColorScheme)
                         .setDisplayMode(getDisplayMode())
+                        .setDisplayOverrideList(mMetadata.displayOverrideList)
                         .setScreenOrientation(mMetadata.screenOrientation)
                         .setLaunchHandlerClientMode(mMetadata.launchHandlerClientMode);
 
-       Uri intentUrl = getIntent().getData();
+       Uri intentUrl = getUrlForIntent(getIntent());
        if (!launchUrl.equals(intentUrl)) {
             twaBuilder.setOriginalLaunchUrl(intentUrl);
        }
@@ -243,7 +249,7 @@ public class LauncherActivity extends Activity {
         mTwaLauncher.launch(twaBuilder,
                 getCustomTabsCallback(),
                 mSplashScreenStrategy,
-                () -> mBrowserWasLaunched = true,
+                () -> { mBrowserWasLaunched = true; finish();},
                 getFallbackStrategy());
 
         if (!sChromeVersionChecked) {
@@ -394,6 +400,15 @@ public class LauncherActivity extends Activity {
         return Collections.emptyMap();
     }
 
+    /**
+     * Override this to define a custom mapping from intent to URL (e.g., based on intent action).
+     * The returned URL may be further modified by the Protocol Handler support.
+     */
+    @Nullable
+    protected Uri getUrlForIntent(Intent intent) {
+        return intent.getData();
+    }
+
     @Override
     public void onEnterAnimationComplete() {
         super.onEnterAnimationComplete();
@@ -404,8 +419,8 @@ public class LauncherActivity extends Activity {
 
     /**
      * Returns the URL that the Trusted Web Activity should be launched to. By default this
-     * implementation checks to see if the Activity was launched with an Intent with data, if so
-     * attempt to launch to that URL. If not, read the
+     * implementation checks to see if there is a URL specified for the Intent that launched the
+     * Activity, and if so attempts to launch to that URL. If not, reads the
      * "android.support.customtabs.trusted.DEFAULT_URL" metadata from the manifest.
      *
      * Override this for special handling (such as ignoring or sanitising data from the Intent).
@@ -413,7 +428,7 @@ public class LauncherActivity extends Activity {
     protected Uri getLaunchingUrl() {
         Uri defaultUrl = Uri.parse(mMetadata.defaultUrl);
 
-        Uri intentUrl = getIntent().getData();
+        Uri intentUrl = getUrlForIntent(getIntent());
 
         if (intentUrl != null) {
             Map<String, Uri> protocolHandlers = getProtocolHandlers();

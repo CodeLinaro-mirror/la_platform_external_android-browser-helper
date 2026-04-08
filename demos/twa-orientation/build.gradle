@@ -1,11 +1,13 @@
-apply plugin: 'com.android.application'
+plugins {
+    id 'com.android.application'
+}
 
 android {
     namespace "com.google.browser.examples.twa_orientation"
 
     defaultConfig {
         applicationId "com.google.browser.examples.twa_orientation"
-        minSdkVersion 21
+        minSdkVersion 23
         compileSdk 36
         targetSdkVersion 31
         versionCode 1
@@ -27,5 +29,5 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation project(path: ':androidbrowserhelper')
-    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation libs.androidx.appcompat
 }
