@@ -1,15 +1,20 @@
-name: "android-browser-helper"
-description:
-    "Tools installed Web Apps to launch and control a Custom Tab"
+# This project was upgraded with external_updater.
+# Usage: tools/external_updater/updater.sh update external/android-browser-helper
+# For more info, check https://cs.android.com/android/platform/superproject/main/+/main:tools/external_updater/README.md
 
+name: "android-browser-helper"
+description: "Tools installed Web Apps to launch and control a Custom Tab"
 third_party {
-  version: "2.6.2"
   license_type: NOTICE
+  last_upgrade_date {
+    year: 2026
+    month: 4
+    day: 8
+  }
   identifier {
     type: "Archive"
     value: "https://github.com/GoogleChrome/android-browser-helper"
+    version: "android-browser-helper-2.7.0"
     primary_source: true
-    version: "2.6.2"
   }
-  last_upgrade_date { year: 2025 month: 10 day: 29 }
 }
