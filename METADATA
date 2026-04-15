@@ -12,9 +12,10 @@ third_party {
     day: 8
   }
   identifier {
-    type: "Archive"
+    type: "Git"
     value: "https://github.com/GoogleChrome/android-browser-helper"
-    version: "android-browser-helper-2.7.0"
+    version: "38c04ca411b40047fa07dd7f18962ad3a7c0eda3"
+    closest_version: "android-browser-helper-2.7.0"
     primary_source: true
   }
 }
