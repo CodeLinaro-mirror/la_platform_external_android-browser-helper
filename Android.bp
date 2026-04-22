@@ -61,4 +61,12 @@ android_library {
     ],
 }
 
+filegroup {
+    name: "android-browser-helper-res",
+    srcs: ["androidbrowserhelper/src/main/res/**/*"],
+    visibility: [
+        "//packages/modules/WebApp:__subpackages__",
+    ],
+}
+
 // TODO(b/461378416)
