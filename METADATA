@@ -8,14 +8,14 @@ third_party {
   license_type: NOTICE
   last_upgrade_date {
     year: 2026
-    month: 5
-    day: 7
+    month: 6
+    day: 18
   }
   identifier {
     type: "Git"
     value: "https://github.com/GoogleChrome/android-browser-helper"
-    version: "bb93f33ae55f072330e93b8b7719c189ccf3132b"
-    closest_version: "android-browser-helper-2.7.1"
+    version: "ce78b4d14f1c91626120af3e1753091a43820186"
+    closest_version: "android-browser-helper-2.7.2"
     primary_source: true
   }
 }
