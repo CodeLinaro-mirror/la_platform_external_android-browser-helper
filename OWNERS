@@ -1,5 +1,7 @@
 include platform/system/core:main:/janitors/OWNERS
 
-gdziadosz@google.com
 gstepniewski@google.com
 dtonderski@google.com
+sselyvon@google.com
+mzenevich@google.com
+gdziadosz@google.com
